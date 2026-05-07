@@ -26,7 +26,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--ink);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "Noto Serif Armenian", "Times New Roman", serif;
   background:
     radial-gradient(circle at 50% 40%, rgba(141, 70, 28, 0.34), transparent 42%),
     linear-gradient(90deg, rgba(4, 3, 2, 0.96), rgba(16, 10, 7, 0.88), rgba(4, 3, 2, 0.96)),
@@ -359,6 +359,11 @@ h3 {
   background: #0e3357;
 }
 
+.spread-icon-one-card {
+  grid-template-columns: var(--thumb-slot);
+  grid-template-areas: "p1";
+}
+
 .spread-icon-three-card {
   grid-template-columns: repeat(3, var(--thumb-slot));
   grid-template-areas: "p1 p2 p3";
@@ -515,7 +520,12 @@ h3 {
   color: var(--muted);
   background: rgba(0, 0, 0, 0.26);
   text-align: center;
-  content: "Choose a spread and draw. The cards will appear in the real spread shape.";
+  content: attr(data-empty);
+}
+
+.spread-one-card {
+  grid-template-columns: var(--slot);
+  grid-template-areas: "p1";
 }
 
 .spread-three-card {
@@ -569,6 +579,7 @@ h3 {
   grid-area: var(--area);
   width: var(--slot);
   justify-self: center;
+  perspective: 900px;
 }
 
 .spread-card[data-position="2"][data-spread="celtic-cross"] {
@@ -587,6 +598,11 @@ h3 {
   border-radius: 6px;
   background: #120d09;
   box-shadow: 0 20px 34px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: rotateY(95deg) translateY(16px) scale(0.94);
+  transform-origin: center;
+  animation: cardReveal 760ms cubic-bezier(.2, .7, .15, 1) forwards;
+  animation-delay: var(--delay, 0ms);
 }
 
 .card-frame img {
@@ -596,6 +612,86 @@ h3 {
   object-fit: contain;
   border-radius: 4px;
   background: #f1dfbd;
+}
+
+.card-frame::before {
+  position: absolute;
+  inset: 8px;
+  z-index: 3;
+  border: 1px solid rgba(217, 169, 86, 0.72);
+  border-radius: 4px;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at center, rgba(217, 169, 86, 0.28), transparent 28%),
+    linear-gradient(45deg, transparent 0 44%, rgba(217, 169, 86, 0.42) 44% 46%, transparent 46% 54%, rgba(217, 169, 86, 0.42) 54% 56%, transparent 56%),
+    #102f51;
+  animation: cardBackFade 760ms ease forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: rotateY(95deg) translateY(16px) scale(0.94);
+  }
+  58% {
+    opacity: 1;
+    transform: rotateY(-8deg) translateY(-8px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: rotateY(0) translateY(0) scale(1);
+  }
+}
+
+@keyframes cardBackFade {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.oracle-card {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 813 / 1536;
+  padding: 16px 10px;
+  border-radius: 4px;
+  color: var(--paper-ink);
+  background:
+    linear-gradient(rgba(255, 242, 210, 0.84), rgba(223, 191, 137, 0.9)),
+    url("assets/ui/texture-parchment.png");
+  background-size: cover;
+  text-align: center;
+}
+
+.oracle-card span,
+.oracle-card small {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.oracle-card span {
+  color: #7d2c22;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.oracle-card strong {
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.1;
+}
+
+.oracle-card small {
+  color: #4a2f1c;
+  font-size: 0.76rem;
+  line-height: 1.25;
 }
 
 .position-badge {
@@ -672,6 +768,21 @@ h3 {
   border: 1px solid rgba(95, 54, 23, 0.42);
   border-radius: 3px;
   background: #f1dfbd;
+}
+
+.oracle-thumb {
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  color: var(--paper-ink);
+  background:
+    linear-gradient(rgba(255, 242, 210, 0.84), rgba(223, 191, 137, 0.9)),
+    url("assets/ui/texture-parchment.png");
+  background-size: cover;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
 }
 
 .reading-copy {
@@ -756,6 +867,60 @@ h3 {
   text-align: center;
 }
 
+.tutorial-panel {
+  grid-column: 1 / -1;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background:
+    linear-gradient(rgba(17, 16, 14, 0.82), rgba(17, 16, 14, 0.94)),
+    url("assets/ui/texture-dark-panel.png"),
+    var(--panel);
+  background-position: center;
+  background-size: cover;
+  box-shadow: var(--shadow);
+  padding: 0 14px 16px;
+}
+
+.tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.tutorial-card {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.tutorial-card span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--red);
+}
+
+.tutorial-card h3 {
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.tutorial-card p {
+  grid-column: 2;
+  margin: 0;
+  color: var(--muted);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.45;
+}
+
 .source-panel p {
   margin: 0;
 }
@@ -787,7 +952,8 @@ h3 {
 
   .reader-panel,
   .reading-panel,
-  .answer-panel {
+  .answer-panel,
+  .tutorial-panel {
     min-height: auto;
   }
 
@@ -836,5 +1002,37 @@ h3 {
 
   .reading-thumb {
     width: 54px;
+  }
+
+  .tutorial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1100px) {
+  .tutorial-grid {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .tutorial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-frame,
+  .card-frame::before {
+    animation: none;
+  }
+
+  .card-frame {
+    opacity: 1;
+    transform: none;
+  }
+
+  .card-frame::before {
+    opacity: 0;
   }
 }

@@ -12,7 +12,7 @@
         <button class="icon-button" type="button" aria-label="Menu">&#9776;</button>
         <div class="brand-mark" aria-hidden="true">&#10022;</div>
         <div class="brand-copy">
-          <p class="eyebrow">Tarot de Marseille</p>
+          <p class="eyebrow" data-i18n="brandEyebrow">Մարսելյան Տարո</p>
           <h1 id="app-title">Marseille Oracle</h1>
         </div>
         <div class="top-actions" aria-label="App actions">
@@ -23,18 +23,45 @@
       </header>
 
       <section class="reader-panel" aria-labelledby="app-title">
-        <div class="panel-ribbon">Choose Spread</div>
+        <div class="panel-ribbon" data-i18n="chooseSpread">Ընտրել բացվածքը</div>
 
         <div class="controls" aria-label="Reading controls">
+          <div class="field language-field">
+            <div class="segmented" role="radiogroup" aria-label="Language choice">
+              <label>
+                <input type="radio" name="languageMode" value="hy" checked />
+                <span>Հայերեն</span>
+              </label>
+              <label>
+                <input type="radio" name="languageMode" value="en" />
+                <span>English</span>
+              </label>
+            </div>
+          </div>
+
           <div class="field deck-field">
             <div class="segmented" role="radiogroup" aria-label="Deck choice">
               <label>
                 <input type="radio" name="deckMode" value="major" checked />
-                <span>Major Arcana</span>
+                <span data-i18n="majorArcana">Մեծ Արկաններ</span>
               </label>
               <label>
                 <input type="radio" name="deckMode" value="all" />
-                <span>All Deck</span>
+                <span data-i18n="allDeck">Ամբողջ տախտակ</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field tarot-deck-field">
+            <p class="field-label" data-i18n="tarotDeck">Տարո տախտակ</p>
+            <div class="segmented" role="radiogroup" aria-label="Tarot deck artwork">
+              <label>
+                <input type="radio" name="tarotDeckMode" value="marseille" checked />
+                <span data-i18n="marseilleDeck">Մարսել</span>
+              </label>
+              <label>
+                <input type="radio" name="tarotDeckMode" value="oracle" />
+                <span data-i18n="oracleDeck">Տեքստային</span>
               </label>
             </div>
           </div>
@@ -43,7 +70,7 @@
             <div class="spread-picker" id="spreadPicker" role="radiogroup" aria-label="Choose spread"></div>
           </div>
 
-          <button id="drawButton" type="button">Draw Cards</button>
+          <button id="drawButton" type="button" data-i18n="drawCards">Բացել քարտերը</button>
         </div>
 
         <article class="spread-info" id="spreadInfo"></article>
@@ -52,10 +79,10 @@
       <section class="reading-panel">
         <div class="reading-head">
           <div>
-            <p class="eyebrow">Current Table</p>
-            <h2 id="readingTitle">Select and draw</h2>
+            <p class="eyebrow" data-i18n="currentTable">Ընթացիկ սեղան</p>
+            <h2 id="readingTitle">Ընտրիր և բացիր</h2>
           </div>
-          <p id="readingMeta">No cards drawn yet.</p>
+          <p id="readingMeta">Դեռ քարտեր չեն բացվել։</p>
         </div>
 
         <div class="spread-stage" aria-live="polite">
@@ -64,17 +91,17 @@
       </section>
 
       <aside class="answer-panel" aria-labelledby="interpretationsTitle">
-        <div class="panel-ribbon">What The Cards Say</div>
+        <div class="panel-ribbon" data-i18n="whatCardsSay">Ինչ են ասում քարտերը</div>
         <section class="interpretations">
           <div id="interpretationList" class="interpretation-list">
-            <p>Draw cards to see each position explained.</p>
+            <p data-i18n="drawToExplain">Բացիր քարտերը՝ յուրաքանչյուր դիրքի բացատրությունը տեսնելու համար։</p>
           </div>
         </section>
 
         <section class="synthesis" aria-labelledby="synthesisTitle">
-          <h2 id="synthesisTitle">What it all means</h2>
+          <h2 id="synthesisTitle" data-i18n="synthesisTitle">Ընդհանուր իմաստը</h2>
           <p id="synthesisText">
-            Your interpretation will appear here after the cards are drawn.
+            Մեկնաբանությունը կհայտնվի այստեղ քարտերը բացելուց հետո։
           </p>
         </section>
       </aside>
@@ -82,11 +109,16 @@
       <section class="source-panel">
         <div class="notes-grid" id="notesGrid" hidden></div>
         <p>
-          Marseille card images use the public Wikimedia Commons
+          <span data-i18n="sourcePrefix">Մարսելյան քարտերի պատկերները վերցված են հանրային Wikimedia Commons-ից՝</span>
           <a href="https://commons.wikimedia.org/wiki/Category:Tarot_de_Marseille_(Single_Cards)" target="_blank" rel="noreferrer">
             Tarot de Marseille collection
           </a>.
         </p>
+      </section>
+
+      <section class="tutorial-panel" aria-labelledby="tutorialTitle">
+        <div class="panel-ribbon" id="tutorialTitle" data-i18n="tutorialTitle">Ինչպես ճիշտ գուշակություն անել</div>
+        <div id="tutorialContent" class="tutorial-grid"></div>
       </section>
     </main>
 

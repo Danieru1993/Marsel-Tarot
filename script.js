@@ -147,7 +147,232 @@ const minorArcana = suits.flatMap((suit) => {
 
 const deck = [...majorArcana, ...minorArcana];
 
+const uiText = {
+  hy: {
+    brandEyebrow: "Մարսելյան Տարո",
+    chooseSpread: "Ընտրել բացվածքը",
+    majorArcana: "Մեծ Արկաններ",
+    allDeck: "Ամբողջ տախտակ",
+    tarotDeck: "Տարո տախտակ",
+    marseilleDeck: "Մարսել",
+    oracleDeck: "Տեքստային",
+    drawCards: "Բացել քարտերը",
+    currentTable: "Ընթացիկ սեղան",
+    whatCardsSay: "Ինչ են ասում քարտերը",
+    drawToExplain: "Բացիր քարտերը՝ յուրաքանչյուր դիրքի բացատրությունը տեսնելու համար։",
+    synthesisTitle: "Ընդհանուր իմաստը",
+    sourcePrefix: "Մարսելյան քարտերի պատկերները վերցված են հանրային Wikimedia Commons-ից՝",
+    tutorialTitle: "Ինչպես ճիշտ գուշակություն անել",
+    selectAndDraw: "Ընտրիր և բացիր",
+    noCards: "Դեռ քարտեր չեն բացվել։",
+    cards: "քարտ",
+    cardsDrawn: "քարտ բացվեց պատահականորեն՝",
+    majorOnly: "միայն Մեծ Արկաններից",
+    fullDeck: "ամբողջ 78 քարտանոց տախտակից",
+    bestFor: "Լավ է՝",
+    positions: "Դիրքեր",
+    cardMeaning: "Քարտի իմաստը",
+    exactPosition: "Այս դիրքում",
+    defaultSynthesis: "Մեկնաբանությունը կհայտնվի այստեղ քարտերը բացելուց հետո։"
+  },
+  en: {
+    brandEyebrow: "Tarot de Marseille",
+    chooseSpread: "Choose Spread",
+    majorArcana: "Major Arcana",
+    allDeck: "All Deck",
+    tarotDeck: "Tarot Deck",
+    marseilleDeck: "Marseille",
+    oracleDeck: "Text Deck",
+    drawCards: "Draw Cards",
+    currentTable: "Current Table",
+    whatCardsSay: "What The Cards Say",
+    drawToExplain: "Draw cards to see each position explained.",
+    synthesisTitle: "What it all means",
+    sourcePrefix: "Marseille card images use the public Wikimedia Commons",
+    tutorialTitle: "How To Read Properly",
+    selectAndDraw: "Select and draw",
+    noCards: "No cards drawn yet.",
+    cards: "cards",
+    cardsDrawn: "cards drawn randomly from",
+    majorOnly: "Major Arcana only",
+    fullDeck: "Full 78-card deck",
+    bestFor: "Best for:",
+    positions: "Positions",
+    cardMeaning: "Card meaning",
+    exactPosition: "In this exact position",
+    defaultSynthesis: "Your interpretation will appear here after the cards are drawn."
+  }
+};
+
+const tutorialSteps = {
+  hy: [
+    ["Հարցը ձևակերպիր հստակ", "Մի հարցրու շատ լայն կամ խառը հարց։ Լավ հարցը բաց է, օրինակ՝ «Ի՞նչ պետք է հասկանամ այս իրավիճակում»։"],
+    ["Ընտրիր բացվածքը", "Մեկ քարտը լավ է արագ ազդակի համար։ Խաչը լավ է գործողության համար։ Կելտական խաչը ընտրիր միայն բարդ հարցերի դեպքում։"],
+    ["Խառնիր մտքով", "Մտքում պահիր հարցը, հետո սեղմիր «Բացել քարտերը»։ Պատահականությունը այստեղ աշխատում է որպես ընտրության մեխանիզմ։"],
+    ["Կարդա դիրքը, հետո քարտը", "Նախ հասկացիր դիրքի իմաստը, հետո քարտի իմաստը տեղադրիր հենց այդ դաշտում։ Նույն քարտը տարբեր դիրքերում տարբեր կերպ է խոսում։"],
+    ["Մի շտապիր եզրակացության", "Նայիր ընդհանուր պատմությանը՝ ինչից է սկսվում բացվածքը, ինչն է խանգարում, ինչ խորհուրդ կա և ուր է տանում։"],
+    ["Գրի առ ընթերցումը", "Եթե հարցը կարևոր է, գրի առ քարտերը և վերադարձիր դրանց մի քանի օր հետո։ Տարոն լավ է աշխատում դիտարկման հետ։"]
+  ],
+  en: [
+    ["Ask a clear question", "Avoid broad or mixed questions. A useful question is open, such as: “What should I understand about this situation?”"],
+    ["Choose the spread", "One card is good for a quick signal. The Cross is good for action. Use Celtic Cross only for complex questions."],
+    ["Shuffle with intention", "Hold the question in mind, then press Draw Cards. Randomness works here as the selection mechanism."],
+    ["Read the position first", "Understand the position before the card. The same card speaks differently in different positions."],
+    ["Do not rush the conclusion", "Look at the whole story: where it starts, what blocks it, what advice appears, and where it leads."],
+    ["Record the reading", "For important questions, write the cards down and revisit them later. Tarot works well with observation."]
+  ]
+};
+
+const spreadHy = {
+  "one-card": {
+    name: "Մեկ քարտ",
+    classic: "Մեկ քարտի ընթերցում՝ մեկ պարզ ուղերձի, օրվա խորհրդի կամ հարցի գլխավոր էներգիայի համար։",
+    bestFor: "Օրվա գուշակության, արագ հարցերի և պարզ խորհրդի համար։",
+    positions: [
+      ["Ուղերձը", "Հարցի գլխավոր ուղերձը, էներգիան կամ խորհուրդը հենց հիմա։"]
+    ]
+  },
+  "three-card": {
+    name: "Երեք քարտի գիծ",
+    classic: "Պարզ դասական բացվածք՝ անցյալի, ներկայի և ապագա շարժման համար։",
+    bestFor: "Արագ հարցերի, օրվա ընթերցման և ընդհանուր էներգիան տեսնելու համար։",
+    positions: [
+      ["Անցյալ", "Ինչն է ձևավորել իրավիճակը և դեռ ազդում է դրա վրա։"],
+      ["Ներկա", "Ներկա էներգիան, որոշումը կամ ճնշման կետը։"],
+      ["Ապագա", "Ուր է շարժվում հարցը, եթե ընթացիկ օրինաչափությունը շարունակվի։"]
+    ]
+  },
+  cross: {
+    name: "Խաչը",
+    classic: "Չորս քարտի ուղիղ խաչ՝ ինչի մասին է հարցը, ինչից խուսափել, ինչ անել և ուր է դա տանում։",
+    bestFor: "Գործնական հարցերի համար, երբ պետք է պարզ «արա սա / մի արա սա» խորհուրդ։",
+    positions: [
+      ["Սրա մասին է", "Հարցի հիմնական նյութը, ճնշումը կամ կոնկրետ խնդիրը։"],
+      ["Սա մի արա", "Այն քայլը, վերաբերմունքը կամ արձագանքը, որը թուլացնում է իրավիճակը։"],
+      ["Սա արա", "Առաջարկվող քայլը, դիրքորոշումը կամ ընտրությունը հիմա։"],
+      ["Սրան է տանում", "Այն հետևանքը կամ ուղղությունը, որին տանում է խորհուրդը։"]
+    ]
+  },
+  "small-cross": {
+    name: "Փոքր խաչ",
+    classic: "Հինգ քարտի դասական խաչ՝ միջուկը, խոչընդոտը, թաքնված հիմքը, խորհուրդը և արդյունքը տեսնելու համար։",
+    bestFor: "Երբ պետք է իրավիճակի ախտորոշում, ոչ թե երկար պատմություն։",
+    positions: [
+      ["Կենտրոն", "Հարցի սիրտը։"],
+      ["Խոչընդոտ", "Ինչն է խանգարում, փորձության դնում կամ բարդացնում իրավիճակը։"],
+      ["Թաքնված արմատ", "Անտեսանելի պատճառը, շարժառիթը կամ ֆոնային ուժը։"],
+      ["Խորհուրդ", "Ինչպես լավագույնս աշխատել այս էներգիայի հետ։"],
+      ["Արդյունք", "Հավանական արդյունքը, եթե խորհուրդը հաշվի առնվի։"]
+    ]
+  },
+  horseshoe: {
+    name: "Յոթ քարտի պայտ",
+    classic: "Ավանդական գործնական բացվածք, որը ֆոնից շարժվում է դեպի արդյունք։",
+    bestFor: "Կոնկրետ ընտրությունների, աշխատանքի և հարաբերությունների դինամիկայի համար։",
+    positions: [
+      ["Անցյալի ազդեցություն", "Ինչն է կանգնած հարցի հետևում։"],
+      ["Ներկա վիճակ", "Ինչն է հիմա ակտիվ։"],
+      ["Թաքնված ազդեցություն", "Ինչն է խորքում ձևավորում իրադարձությունները։"],
+      ["Խոչընդոտ", "Գլխավոր դժվարությունը կամ դիմադրությունը։"],
+      ["Արտաքին ազդեցություն", "Մարդիկ, ժամանակը կամ պայմանները, որոնք ազդում են հարցի վրա։"],
+      ["Խորհուրդ", "Առաջարկվող դիրքորոշումը կամ քայլը։"],
+      ["Հավանական արդյունք", "Ուղղությունը, որով հարցը կարող է գնալ։"]
+    ]
+  },
+  relationship: {
+    name: "Հարաբերությունների հայելի",
+    classic: "Երկկողմ հայելի՝ սիրո, գործընկերության, ընկերության կամ բանակցության համար։",
+    bestFor: "Երկու կողմերին և նրանց միջև դաշտը հասկանալու համար։",
+    positions: [
+      ["Դու", "Քո գիտակցված դերը և տեսանելի էներգիան։"],
+      ["Մյուսը", "Նրա գիտակցված դերը և տեսանելի էներգիան։"],
+      ["Քո թաքնված կարիքը", "Ինչը գուցե չես ասում կամ չես ընդունում։"],
+      ["Նրա թաքնված կարիքը", "Ինչը նա գուցե չի ասում կամ չի ընդունում։"],
+      ["Կապը", "Իրական կապը, համաձայնությունը կամ լարվածությունը ձեր միջև։"],
+      ["Ուղղությունը", "Ուր է շարժվում հարաբերությունը կամ փոխանակումը։"]
+    ]
+  },
+  "celtic-cross": {
+    name: "Կելտական խաչ",
+    classic: "Տասը քարտի դասական Տարո բացվածք՝ ամբողջական իրավիճակային ընթերցման համար։",
+    bestFor: "Բարդ հարցերի համար, երբ կարևոր են անցյալը, ապագան, ես-ը, միջավայրը, վախը և արդյունքը։",
+    positions: [
+      ["Հարցը", "Կենտրոնական թեման կամ ներկա վիճակը։"],
+      ["Խաչվողը", "Ինչն է մարտահրավեր կամ ուժեղացնում հարցը։"],
+      ["Հիմքը", "Խորքային պատճառը կամ հիմքը։"],
+      ["Վերջին անցյալը", "Ինչն է հեռանում կամ վերջերս ձևավորել իրադարձությունները։"],
+      ["Պսակը", "Գիտակցված նպատակը, իդեալը կամ տեսանելի հնարավորությունը։"],
+      ["Մոտ ապագան", "Ինչն է մոտենում հաջորդը։"],
+      ["Ես-ը", "Քո դիրքորոշումը, ինքնությունը կամ ներքին վիճակը։"],
+      ["Միջավայրը", "Արտաքին ուժերը, մարդիկ կամ պայմանները։"],
+      ["Հույսեր և վախեր", "Ցանկությունն ու անհանգստությունը միասին։"],
+      ["Վերջնական արդյունք", "Ընթացիկ օրինաչափության ամենահավանական ավարտը։"]
+    ]
+  }
+};
+
+const majorHy = {
+  fool: ["Խենթը", "նոր ճանապարհ, բնազդ, ազատություն", "Նոր սկիզբը պահանջում է վստահություն, շարժում և անկեղծ հետաքրքրություն։"],
+  magician: ["Մագը", "հմտություն, գործիքներ, նախաձեռնություն", "Դու ունես բավարար ռեսուրսներ սկսելու համար, բայց առաջին քայլը պետք է գիտակցված լինի։"],
+  papess: ["Քրմուհին", "թաքնված գիտելիք, լռություն, ուսումնասիրություն", "Պատասխանը կա, բայց դեռ ծածկված է․ դիտարկիր մինչև գործելը։"],
+  empress: ["Կայսրուհին", "ստեղծում, աճ, արտահայտում", "Կենդանի գաղափարը խնամք, տեսանելիություն և տարածք է պահանջում։"],
+  emperor: ["Կայսրը", "կառուցվածք, իշխանություն, կայունություն", "Կարգը, սահմանները և գործնական կառավարումը ձևավորում են արդյունքը։"],
+  pope: ["Քահանայապետը", "ավանդույթ, խորհուրդ, արժեքներ", "Ուղղորդումը գալիս է ուսուցման, էթիկայի կամ հաստատված ճանապարհի միջոցով։"],
+  lover: ["Սիրահարները", "ընտրություն, ձգողություն, խաչմերուկ", "Սրտի և համահունչության ընտրությունը արագությունից կարևոր է։"],
+  chariot: ["Մարտակառքը", "ուղղություն, հաղթանակ, կամք", "Ցրված ուժերը կենտրոնացրու մեկ ճանապարհի վրա և շարժվիր առաջ։"],
+  justice: ["Արդարությունը", "հավասարակշռություն, ճշմարտություն, հետևանք", "Իրավիճակը պահանջում է արդարություն, ճշգրտություն և պատասխանատվություն։"],
+  hermit: ["Ճգնավորը", "իմաստություն, առանձնացում, որոնում", "Քայլ արա հետ՝ գտնելու այն լուռ փաստը, որը փոխում է ընթերցումը։"],
+  wheel: ["Բախտի անիվը", "շրջադարձ, ցիկլեր, պատահականություն", "Անիվը շարժվում է․ ժամանակն ու հարմարվողականությունը կարևոր են։"],
+  strength: ["Ուժը", "քաջություն, ինքնատիրապետում, համբերություն", "Մեղմ կառավարումը ուժից ավելի զորեղ է․ մնա հաստատուն։"],
+  hanged: ["Կախվածը", "դադար, զոհողություն, շրջված տեսանկյուն", "Դիրքը կանգ է առել, որպեսզի տեսանկյունը փոխվի։"],
+  death: ["Անանուն Արկան", "ավարտ, թողարկում, փոխակերպում", "Ինչ-որ բան պետք է բաց թողնել, որպեսզի հաջորդ ձևը ծնվի։"],
+  temperance: ["Չափավորություն", "բուժում, միավորում, չափ", "Միավորումն ու չափավոր հոսքն այստեղ դեղ են։"],
+  devil: ["Սատանան", "կապվածություն, ցանկություն, ստվեր", "Անվանիր կապը, գայթակղությունը կամ վախը, մինչև այն քեզ անվանի։"],
+  tower: ["Աստծո տունը", "ցնցում, բացահայտում, փլուզում", "Կեղծ կառույցը կոտրվում է և բացում ճշմարտությունը։"],
+  star: ["Աստղը", "հույս, նորացում, շնորհ", "Պաշտպանությունն ու նորացումը գալիս են, երբ վերադառնում ես անկեղծությանը։"],
+  moon: ["Լուսինը", "երազներ, անորոշություն, բնազդ", "Ճանապարհը մշուշոտ է․ վստահիր նշաններին, բայց ստուգիր անհստակը։"],
+  sun: ["Արևը", "պարզություն, ջերմություն, հաջողություն", "Լույսը վերադառնում է՝ հնարավոր դարձնելով համագործակցությունն ու պարզ ճշմարտությունը։"],
+  judgement: ["Դատաստանը", "արթնացում, կանչ, հաշվետվություն", "Գալիս է վեր բարձրանալու, պատասխանելու և մեծ պատկերը տեսնելու կանչը։"],
+  world: ["Աշխարհը", "ավարտ, ամբողջականություն, վարպետություն", "Ցիկլը ավարտվում է միավորմամբ, տեսանելիությամբ և վաստակած ազատությամբ։"]
+};
+
+const suitHy = {
+  Batons: ["Գավազաններ", "կամք, աշխատանք, էներգիա, հակամարտություն, գործողություն", "կրակ"],
+  Cups: ["Գավաթներ", "զգացմունք, հարաբերություն, հիշողություն, ինտուիցիա, ընդունում", "ջուր"],
+  Swords: ["Սրեր", "միտք, որոշում, ճնշում, հակամարտություն, ճշմարտություն", "օդ"],
+  Coins: ["Մետաղադրամներ", "փող, մարմին, հմտություն, ժամանակ, նյութական կյանք", "հող"]
+};
+
+const rankHy = {
+  1: "նոր հնարավորություն կամ սկիզբ",
+  2: "հավասարակշռություն, ընտրություն և երկու ուժերի միջև լարվածություն",
+  3: "աճ, համագործակցություն և առաջին տեսանելի արդյունք",
+  4: "կայունություն, կառուցվածք և ժամանակավոր կանգառ",
+  5: "փորձություն, լարվածություն և անհրաժեշտ փոփոխություն",
+  6: "շարժում դեպի ներդաշնակություն, աջակցություն կամ ճանաչում",
+  7: "ստուգում, պաշտպանություն և ներքին հաստատակամություն",
+  8: "արագացում, աշխատանք և ընթացքի ակտիվացում",
+  9: "հասունացում, սպասում և վերջին փորձություն",
+  10: "ավարտ, ծանրություն կամ ցիկլի լիացում"
+};
+
+const courtHy = {
+  Page: "Ուղերձաբեր",
+  Knight: "Ասպետ",
+  Queen: "Թագուհի",
+  King: "Թագավոր"
+};
+
 const spreads = [
+  {
+    id: "one-card",
+    name: "One-Card Draw",
+    classic: "A single-card reading for one clear message, daily guidance, or the main energy of a question.",
+    bestFor: "Daily divination, fast questions, and simple yes/no-adjacent reflection without overcomplicating the answer.",
+    positions: [
+      ["The Message", "The main message, energy, or advice for the question right now."]
+    ]
+  },
   {
     id: "three-card",
     name: "Three-Card Line",
@@ -249,7 +474,10 @@ const readingMeta = document.querySelector("#readingMeta");
 const synthesisText = document.querySelector("#synthesisText");
 const drawButton = document.querySelector("#drawButton");
 const notesGrid = document.querySelector("#notesGrid");
+const tutorialContent = document.querySelector("#tutorialContent");
 let activeSpreadId = "three-card";
+let currentLang = "hy";
+let currentDrawn = [];
 
 function imageUrl(fileName) {
   return `${imageBase}${encodeURIComponent(fileName)}?width=360`;
@@ -273,13 +501,96 @@ function selectedDeck() {
   return deckMode === "major" ? majorArcana : deck;
 }
 
+function selectedTarotDeck() {
+  return document.querySelector("input[name='tarotDeckMode']:checked")?.value || "marseille";
+}
+
+function text(key) {
+  return uiText[currentLang][key] || uiText.en[key] || key;
+}
+
+function localizedSpread(spread) {
+  const translated = currentLang === "hy" ? spreadHy[spread.id] : null;
+  if (!translated) return spread;
+  return {
+    ...spread,
+    name: translated.name,
+    classic: translated.classic,
+    bestFor: translated.bestFor,
+    positions: spread.positions.map((position, index) => ({
+      ...position,
+      name: translated.positions[index][0],
+      description: translated.positions[index][1]
+    }))
+  };
+}
+
+function localizedCard(card) {
+  if (currentLang !== "hy") return card;
+
+  if (card.arcana === "major") {
+    const translated = majorHy[card.id];
+    return {
+      ...card,
+      marseilleName: translated?.[0] || card.marseilleName,
+      name: translated?.[0] || card.name,
+      keywords: translated?.[1] || card.keywords,
+      meaning: translated?.[2] || card.meaning,
+      suit: "Մեծ Արկաններ"
+    };
+  }
+
+  const suit = suitHy[card.suit] || [card.suit, card.keywords, ""];
+  const numberMatch = card.name.match(/^(\d+)/);
+  const courtName = Object.keys(courtHy).find((rank) => card.name.startsWith(rank));
+  const rankLabel = numberMatch ? numberMatch[1] : courtHy[courtName] || card.name;
+  const rankMeaning = numberMatch
+    ? rankHy[numberMatch[1]]
+    : `${rankLabel}ը բերում է այդ նշանի հասուն արտահայտությունը։`;
+
+  return {
+    ...card,
+    marseilleName: `${rankLabel} ${suit[0]}`,
+    name: `${rankLabel} ${suit[0]}`,
+    keywords: suit[1],
+    meaning: `${rankLabel} ${suit[0]} քարտը ցույց է տալիս ${rankMeaning} ${suit[2]} տարրի դաշտում։`,
+    suit: suit[0]
+  };
+}
+
+function applyStaticLanguage() {
+  document.documentElement.lang = currentLang;
+  cardsGrid.dataset.empty = currentLang === "hy"
+    ? "Ընտրիր բացվածքը և բացիր քարտերը։ Քարտերը կհայտնվեն իրական բացվածքի ձևով։"
+    : "Choose a spread and draw. The cards will appear in the real spread shape.";
+  document.querySelectorAll("[data-i18n]").forEach((node) => {
+    node.textContent = text(node.dataset.i18n);
+  });
+  if (!currentDrawn.length) {
+    readingTitle.textContent = text("selectAndDraw");
+    readingMeta.textContent = text("noCards");
+    interpretationList.innerHTML = `<p>${text("drawToExplain")}</p>`;
+    synthesisText.textContent = text("defaultSynthesis");
+  }
+}
+
+function renderTutorial() {
+  tutorialContent.innerHTML = tutorialSteps[currentLang].map((step, index) => `
+    <article class="tutorial-card">
+      <span>${index + 1}</span>
+      <h3>${step[0]}</h3>
+      <p>${step[1]}</p>
+    </article>
+  `).join("");
+}
+
 function renderSpreadInfo() {
-  const spread = selectedSpread();
+  const spread = localizedSpread(selectedSpread());
   spreadInfo.innerHTML = `
     <h2>${spread.name}</h2>
     <p>${spread.classic}</p>
-    <p><strong>Best for:</strong> ${spread.bestFor}</p>
-    <h3>Positions</h3>
+    <p><strong>${text("bestFor")}</strong> ${spread.bestFor}</p>
+    <h3>${text("positions")}</h3>
     <ul>
       ${spread.positions.map((position) => `<li><strong>${position.index}. ${position.name}:</strong> ${position.description}</li>`).join("")}
     </ul>
@@ -309,14 +620,19 @@ function renderSpreadPicker() {
     >
       ${renderSpreadIcon(spread)}
       <span class="spread-option-copy">
-        <strong>${spread.name}</strong>
-        <span>${spread.positions.length} cards</span>
+        <strong>${localizedSpread(spread).name}</strong>
+        <span>${spread.positions.length} ${text("cards")}</span>
       </span>
     </button>
   `).join("");
 }
 
 function sentenceForPosition(card, position) {
+  if (currentLang === "hy") {
+    const cardForce = card.arcana === "major" ? "խոշոր կյանքի օրինաչափություն" : `գործնական ${card.suit.toLowerCase()} ազդեցություն`;
+    return `Այս դիրքում ${card.name} քարտը ասում է, որ «${position.description}» թեման գունավորվում է հետևյալ էներգիայով՝ ${card.keywords}։ Այն գործում է որպես ${cardForce}. ${card.meaning}`;
+  }
+
   const cardForce = card.arcana === "major"
     ? "a major life pattern"
     : `a practical ${card.suit.toLowerCase()} influence`;
@@ -329,32 +645,57 @@ function boardArea(spreadId, positionIndex) {
   return `p${positionIndex}`;
 }
 
+function cardFace(card) {
+  if (selectedTarotDeck() === "oracle") {
+    return `
+      <div class="oracle-card" role="img" aria-label="${card.name} text tarot card">
+        <span>${card.suit}</span>
+        <strong>${card.marseilleName}</strong>
+        <small>${card.keywords}</small>
+      </div>
+    `;
+  }
+  return `<img src="${imageUrl(card.image)}" alt="${card.name} Marseille Tarot card" loading="lazy" />`;
+}
+
+function cardThumb(card) {
+  if (selectedTarotDeck() === "oracle") {
+    return `<span class="reading-thumb oracle-thumb">${card.marseilleName}</span>`;
+  }
+  return `<img class="reading-thumb" src="${imageUrl(card.image)}" alt="${card.name} Marseille Tarot card" loading="lazy" />`;
+}
+
 function renderReading() {
-  const spread = selectedSpread();
+  const baseSpread = selectedSpread();
+  const spread = localizedSpread(baseSpread);
   const availableDeck = selectedDeck();
-  const drawn = shuffle(availableDeck).slice(0, spread.positions.length);
-  const deckMode = availableDeck.length === majorArcana.length ? "Major Arcana only" : "Full 78-card deck";
+  if (currentDrawn.length !== spread.positions.length) {
+    currentDrawn = shuffle(availableDeck).slice(0, spread.positions.length);
+  }
+  const drawn = currentDrawn;
+  const deckMode = availableDeck.length === majorArcana.length ? text("majorOnly") : text("fullDeck");
 
   readingTitle.textContent = spread.name;
-  readingMeta.textContent = `${drawn.length} cards drawn randomly from ${deckMode}.`;
+  readingMeta.textContent = `${drawn.length} ${text("cardsDrawn")} ${deckMode}.`;
 
-  cardsGrid.className = `spread-board spread-${spread.id}`;
+  cardsGrid.className = `spread-board spread-${baseSpread.id}`;
   cardsGrid.innerHTML = drawn.map((card, index) => {
+    const localized = localizedCard(card);
     const position = spread.positions[index];
     return `
       <article
         class="spread-card"
-        data-spread="${spread.id}"
+        data-spread="${baseSpread.id}"
         data-position="${position.index}"
-        style="--area: ${boardArea(spread.id, position.index)}"
-        aria-label="${position.index}. ${position.name}: ${card.name}"
+        style="--area: ${boardArea(baseSpread.id, position.index)}; --delay: ${index * 140}ms"
+        aria-label="${position.index}. ${position.name}: ${localized.name}"
       >
         <div class="card-frame">
           <span class="position-badge">${position.index}</span>
-          <img src="${imageUrl(card.image)}" alt="${card.name} Marseille Tarot card" loading="lazy" />
+          ${cardFace(localized)}
           <p class="mini-label">
             ${position.name}
-            <span class="mini-card-name">${card.marseilleName}</span>
+            <span class="mini-card-name">${localized.marseilleName}</span>
           </p>
         </div>
       </article>
@@ -362,22 +703,23 @@ function renderReading() {
   }).join("");
 
   interpretationList.innerHTML = drawn.map((card, index) => {
+    const localized = localizedCard(card);
     const position = spread.positions[index];
     return `
       <article class="reading-card">
         <span class="reading-number">${position.index}</span>
-        <img class="reading-thumb" src="${imageUrl(card.image)}" alt="${card.name} Marseille Tarot card" loading="lazy" />
+        ${cardThumb(localized)}
         <div class="reading-copy">
           <p class="position-name">${position.name}</p>
-          <h3 class="card-title">${card.marseilleName}</h3>
-          <p class="card-text"><strong>Card meaning:</strong> ${card.meaning}</p>
-          <p class="position-meaning"><strong>In this exact position:</strong> ${sentenceForPosition(card, position)}</p>
+          <h3 class="card-title">${localized.marseilleName}</h3>
+          <p class="card-text"><strong>${text("cardMeaning")}:</strong> ${localized.meaning}</p>
+          <p class="position-meaning"><strong>${text("exactPosition")}:</strong> ${sentenceForPosition(localized, position)}</p>
         </div>
       </article>
     `;
   }).join("");
 
-  synthesisText.textContent = buildSynthesis(spread, drawn);
+  synthesisText.textContent = buildSynthesis(spread, drawn.map(localizedCard));
 }
 
 function buildSynthesis(spread, drawn) {
@@ -390,6 +732,20 @@ function buildSynthesis(spread, drawn) {
   const first = drawn[0];
   const last = drawn[drawn.length - 1];
   const middleCards = drawn.slice(1, -1).map((card) => card.name).join(", ");
+
+  if (currentLang === "hy") {
+    const arcanaTone = majors >= Math.ceil(drawn.length / 2)
+      ? "Մեծ Արկանները գերակշռում են, ուստի ընթերցումը ցույց է տալիս կյանքի ավելի մեծ դաս, ոչ թե անցողիկ տրամադրություն։"
+      : "Փոքր Արկաններն ակտիվ են, ուստի պատասխանը հիմնականում գործնական է և կարող է փոխվել ընտրություններով, սովորություններով ու ժամանակով։";
+    const suitTone = dominantSuit
+      ? `Ամենաուժեղ փոքր նշանը ${dominantSuit[0]}ն է, որը շեշտում է ${drawn.find((card) => card.suit === dominantSuit[0])?.keywords || "գործնական թեմաներ"}։`
+      : "Քանի որ հայտնվել են միայն Մեծ Արկաններ, բացվածքը խոսում է արխետիպերով և շրջադարձային պահերով։";
+    const bridge = middleCards
+      ? `Բացվածքի միջին մասը անցնում է ${middleCards} քարտերի միջով՝ ցույց տալով առաջին և վերջին քարտերի միջև գործող ընթացքը։`
+      : "Բացվածքը ուղիղ է, ուստի պատմության հիմնական ծանրությունը առաջին և վերջին քարտերի վրա է։";
+
+    return `${spread.name}ը սկսվում է ${first.name} քարտով, այսինքն՝ հարցը բացվում է հետևյալ էներգիայով՝ ${first.keywords}։ Այն ավարտվում է ${last.name} քարտով՝ ցույց տալով ${last.keywords} ուղղությունը։ ${bridge} ${arcanaTone} ${suitTone}`;
+  }
 
   const arcanaTone = majors >= Math.ceil(drawn.length / 2)
     ? "Major Arcana dominate, so the reading points to a larger life lesson rather than a small passing mood."
@@ -416,6 +772,7 @@ function renderNotes() {
 }
 
 function init() {
+  applyStaticLanguage();
   renderSpreadPicker();
 
   spreadPicker.addEventListener("click", (event) => {
@@ -423,19 +780,40 @@ function init() {
     if (!option) return;
 
     activeSpreadId = option.dataset.spreadId;
+    currentDrawn = [];
     renderSpreadPicker();
     renderSpreadInfo();
     if (!cardsGrid.classList.contains("spread-empty")) renderReading();
   });
-  drawButton.addEventListener("click", renderReading);
+  drawButton.addEventListener("click", () => {
+    currentDrawn = [];
+    renderReading();
+  });
   document.querySelectorAll("input[name='deckMode']").forEach((input) => {
     input.addEventListener("change", () => {
+      currentDrawn = [];
       if (cardsGrid.children.length) renderReading();
+    });
+  });
+  document.querySelectorAll("input[name='tarotDeckMode']").forEach((input) => {
+    input.addEventListener("change", () => {
+      if (currentDrawn.length) renderReading();
+    });
+  });
+  document.querySelectorAll("input[name='languageMode']").forEach((input) => {
+    input.addEventListener("change", () => {
+      currentLang = input.value;
+      applyStaticLanguage();
+      renderTutorial();
+      renderSpreadPicker();
+      renderSpreadInfo();
+      if (currentDrawn.length) renderReading();
     });
   });
 
   renderSpreadInfo();
   renderNotes();
+  renderTutorial();
 }
 
 init();
