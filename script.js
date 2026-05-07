@@ -476,7 +476,7 @@ const drawButton = document.querySelector("#drawButton");
 const notesGrid = document.querySelector("#notesGrid");
 const tutorialContent = document.querySelector("#tutorialContent");
 let activeSpreadId = "three-card";
-let currentLang = "hy";
+let currentLang = "en";
 let currentDrawn = [];
 
 function imageUrl(fileName) {
@@ -688,6 +688,7 @@ function renderReading() {
         data-spread="${baseSpread.id}"
         data-position="${position.index}"
         style="--area: ${boardArea(baseSpread.id, position.index)}; --delay: ${index * 140}ms"
+        tabindex="0"
         aria-label="${position.index}. ${position.name}: ${localized.name}"
       >
         <div class="card-frame">
@@ -697,6 +698,12 @@ function renderReading() {
             ${position.name}
             <span class="mini-card-name">${localized.marseilleName}</span>
           </p>
+          <div class="card-popover" role="tooltip">
+            <p class="position-name">${position.index}. ${position.name}</p>
+            <h3>${localized.marseilleName}</h3>
+            <p><strong>${text("cardMeaning")}:</strong> ${localized.meaning}</p>
+            <p><strong>${text("exactPosition")}:</strong> ${sentenceForPosition(localized, position)}</p>
+          </div>
         </div>
       </article>
     `;
