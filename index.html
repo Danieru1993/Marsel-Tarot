@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marseille Tarot Divination</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-topbar">
+        <button class="icon-button" type="button" aria-label="Menu">&#9776;</button>
+        <div class="brand-mark" aria-hidden="true">&#10022;</div>
+        <div class="brand-copy">
+          <p class="eyebrow">Tarot de Marseille</p>
+          <h1 id="app-title">Marseille Oracle</h1>
+        </div>
+        <div class="top-actions" aria-label="App actions">
+          <button class="icon-button" type="button" aria-label="Guide">&#9636;</button>
+          <button class="icon-button" type="button" aria-label="History">&#8634;</button>
+          <button class="icon-button" type="button" aria-label="Settings">&#9881;</button>
+        </div>
+      </header>
+
+      <section class="reader-panel" aria-labelledby="app-title">
+        <div class="panel-ribbon">Choose Spread</div>
+
+        <div class="controls" aria-label="Reading controls">
+          <div class="field deck-field">
+            <div class="segmented" role="radiogroup" aria-label="Deck choice">
+              <label>
+                <input type="radio" name="deckMode" value="major" checked />
+                <span>Major Arcana</span>
+              </label>
+              <label>
+                <input type="radio" name="deckMode" value="all" />
+                <span>All Deck</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="spread-picker" id="spreadPicker" role="radiogroup" aria-label="Choose spread"></div>
+          </div>
+
+          <button id="drawButton" type="button">Draw Cards</button>
+        </div>
+
+        <article class="spread-info" id="spreadInfo"></article>
+      </section>
+
+      <section class="reading-panel">
+        <div class="reading-head">
+          <div>
+            <p class="eyebrow">Current Table</p>
+            <h2 id="readingTitle">Select and draw</h2>
+          </div>
+          <p id="readingMeta">No cards drawn yet.</p>
+        </div>
+
+        <div class="spread-stage" aria-live="polite">
+          <div class="spread-board spread-empty" id="cardsGrid"></div>
+        </div>
+      </section>
+
+      <aside class="answer-panel" aria-labelledby="interpretationsTitle">
+        <div class="panel-ribbon">What The Cards Say</div>
+        <section class="interpretations">
+          <div id="interpretationList" class="interpretation-list">
+            <p>Draw cards to see each position explained.</p>
+          </div>
+        </section>
+
+        <section class="synthesis" aria-labelledby="synthesisTitle">
+          <h2 id="synthesisTitle">What it all means</h2>
+          <p id="synthesisText">
+            Your interpretation will appear here after the cards are drawn.
+          </p>
+        </section>
+      </aside>
+
+      <section class="source-panel">
+        <div class="notes-grid" id="notesGrid" hidden></div>
+        <p>
+          Marseille card images use the public Wikimedia Commons
+          <a href="https://commons.wikimedia.org/wiki/Category:Tarot_de_Marseille_(Single_Cards)" target="_blank" rel="noreferrer">
+            Tarot de Marseille collection
+          </a>.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
