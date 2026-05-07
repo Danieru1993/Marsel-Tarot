@@ -7,18 +7,18 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <div class="preloader" aria-hidden="true">
+      <div class="fortune-wheel">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/T10%20Tarot.png?width=360" alt="" />
+      </div>
+      <p>Marseille Oracle</p>
+      <blockquote class="quote-line" id="preloaderQuote"></blockquote>
+    </div>
     <main class="app-shell">
       <header class="app-topbar">
-        <button class="icon-button" type="button" aria-label="Menu">&#9776;</button>
-        <div class="brand-mark" aria-hidden="true">&#10022;</div>
         <div class="brand-copy">
           <p class="eyebrow" data-i18n="brandEyebrow">Մարսելյան Տարո</p>
           <h1 id="app-title">Marseille Oracle</h1>
-        </div>
-        <div class="top-actions" aria-label="App actions">
-          <button class="icon-button" type="button" aria-label="Guide">&#9636;</button>
-          <button class="icon-button" type="button" aria-label="History">&#8634;</button>
-          <button class="icon-button" type="button" aria-label="Settings">&#9881;</button>
         </div>
       </header>
 
@@ -66,11 +66,16 @@
             </div>
           </div>
 
+          <section class="history-panel" aria-labelledby="historyTitle">
+            <h2 id="historyTitle" data-i18n="historyTitle">Before Divination</h2>
+            <p data-i18n="historyTarot">Tarot cards began as playing cards in late medieval Europe and later became a symbolic tool for reflection, divination, and meditation.</p>
+            <p data-i18n="historyMarseille">The Marseille Tarot is one of the classic European tarot traditions, recognized by its bold colors, clear linework, and archetypal Major Arcana.</p>
+          </section>
+
           <div class="field">
             <div class="spread-picker" id="spreadPicker" role="radiogroup" aria-label="Choose spread"></div>
           </div>
 
-          <button id="drawButton" type="button" data-i18n="drawCards">Բացել քարտերը</button>
         </div>
 
         <article class="spread-info" id="spreadInfo"></article>
@@ -86,7 +91,20 @@
         </div>
 
         <div class="spread-stage" aria-live="polite">
+          <div class="table-oracle-loader" id="tableOracleLoader" hidden>
+            <div class="fortune-wheel table-wheel">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/T10%20Tarot.png?width=360" alt="" />
+            </div>
+            <p>Marseille Oracle</p>
+            <blockquote class="quote-line table-quote" id="tableLoaderQuote"></blockquote>
+          </div>
           <div class="spread-board spread-empty" id="cardsGrid"></div>
+          <button id="drawButton" class="table-draw-button" type="button">
+            <span class="draw-wheel-icon" aria-hidden="true">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/T10%20Tarot.png?width=120" alt="" />
+            </span>
+            <span data-i18n="drawCards">Draw Cards</span>
+          </button>
         </div>
       </section>
 
@@ -121,7 +139,6 @@
         <div id="tutorialContent" class="tutorial-grid"></div>
       </section>
     </main>
-
     <script src="script.js"></script>
   </body>
 </html>

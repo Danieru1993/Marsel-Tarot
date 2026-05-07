@@ -156,6 +156,9 @@ const uiText = {
     tarotDeck: "Տարո տախտակ",
     marseilleDeck: "Մարսել",
     oracleDeck: "Տեքստային",
+    historyTitle: "Մինչ գուշակությունը",
+    historyTarot: "Տարո քարտերը սկզբում օգտագործվել են որպես խաղաթղթեր ուշ միջնադարյան Եվրոպայում, իսկ հետո դարձել են խորհրդանշական գործիք՝ ինքնադիտարկման, գուշակության և մեդիտացիայի համար։",
+    historyMarseille: "Մարսելյան Տարոն եվրոպական դասական տարո ավանդույթներից է՝ հայտնի հստակ գծերով, ուժեղ գույներով և Մեծ Արկանների պարզ արքետիպերով։",
     drawCards: "Բացել քարտերը",
     currentTable: "Ընթացիկ սեղան",
     whatCardsSay: "Ինչ են ասում քարտերը",
@@ -183,6 +186,9 @@ const uiText = {
     tarotDeck: "Tarot Deck",
     marseilleDeck: "Marseille",
     oracleDeck: "Text Deck",
+    historyTitle: "Before Divination",
+    historyTarot: "Tarot cards began as playing cards in late medieval Europe and later became a symbolic tool for reflection, divination, and meditation.",
+    historyMarseille: "The Marseille Tarot is one of the classic European tarot traditions, recognized by its bold colors, clear linework, and archetypal Major Arcana.",
     drawCards: "Draw Cards",
     currentTable: "Current Table",
     whatCardsSay: "What The Cards Say",
@@ -203,6 +209,15 @@ const uiText = {
     defaultSynthesis: "Your interpretation will appear here after the cards are drawn."
   }
 };
+
+const philosopherQuotes = [
+  { quote: "Know thyself.", author: "Socrates" },
+  { quote: "The beginning is the most important part of the work.", author: "Plato" },
+  { quote: "The soul becomes dyed with the color of its thoughts.", author: "Marcus Aurelius" },
+  { quote: "No man ever steps in the same river twice.", author: "Heraclitus" },
+  { quote: "We are what we repeatedly do.", author: "Aristotle" },
+  { quote: "Luck is what happens when preparation meets opportunity.", author: "Seneca" }
+];
 
 const tutorialSteps = {
   hy: [
@@ -467,12 +482,16 @@ const spreads = [
 
 const spreadPicker = document.querySelector("#spreadPicker");
 const spreadInfo = document.querySelector("#spreadInfo");
+const spreadStage = document.querySelector(".spread-stage");
 const cardsGrid = document.querySelector("#cardsGrid");
 const interpretationList = document.querySelector("#interpretationList");
 const readingTitle = document.querySelector("#readingTitle");
 const readingMeta = document.querySelector("#readingMeta");
 const synthesisText = document.querySelector("#synthesisText");
 const drawButton = document.querySelector("#drawButton");
+const tableOracleLoader = document.querySelector("#tableOracleLoader");
+const preloaderQuote = document.querySelector("#preloaderQuote");
+const tableLoaderQuote = document.querySelector("#tableLoaderQuote");
 const notesGrid = document.querySelector("#notesGrid");
 const tutorialContent = document.querySelector("#tutorialContent");
 let activeSpreadId = "three-card";
@@ -507,6 +526,16 @@ function selectedTarotDeck() {
 
 function text(key) {
   return uiText[currentLang][key] || uiText.en[key] || key;
+}
+
+function randomQuote() {
+  return philosopherQuotes[Math.floor(Math.random() * philosopherQuotes.length)];
+}
+
+function setRandomQuote(node) {
+  if (!node) return;
+  const quote = randomQuote();
+  node.innerHTML = `<span>"${quote.quote}"</span><cite>${quote.author}</cite>`;
 }
 
 function localizedSpread(spread) {
@@ -646,7 +675,8 @@ function boardArea(spreadId, positionIndex) {
 }
 
 function cardFace(card) {
-  if (selectedTarotDeck() === "oracle") {
+  const deckMode = selectedTarotDeck();
+  if (deckMode === "oracle") {
     return `
       <div class="oracle-card" role="img" aria-label="${card.name} text tarot card">
         <span>${card.suit}</span>
@@ -659,7 +689,8 @@ function cardFace(card) {
 }
 
 function cardThumb(card) {
-  if (selectedTarotDeck() === "oracle") {
+  const deckMode = selectedTarotDeck();
+  if (deckMode === "oracle") {
     return `<span class="reading-thumb oracle-thumb">${card.marseilleName}</span>`;
   }
   return `<img class="reading-thumb" src="${imageUrl(card.image)}" alt="${card.name} Marseille Tarot card" loading="lazy" />`;
@@ -687,7 +718,7 @@ function renderReading() {
         class="spread-card"
         data-spread="${baseSpread.id}"
         data-position="${position.index}"
-        style="--area: ${boardArea(baseSpread.id, position.index)}; --delay: ${index * 140}ms"
+        style="--area: ${boardArea(baseSpread.id, position.index)}; --delay: ${index * 360}ms"
         tabindex="0"
         aria-label="${position.index}. ${position.name}: ${localized.name}"
       >
@@ -698,7 +729,7 @@ function renderReading() {
             ${position.name}
             <span class="mini-card-name">${localized.marseilleName}</span>
           </p>
-          <div class="card-popover" role="tooltip">
+          <div class="card-inline-info" aria-hidden="true">
             <p class="position-name">${position.index}. ${position.name}</p>
             <h3>${localized.marseilleName}</h3>
             <p><strong>${text("cardMeaning")}:</strong> ${localized.meaning}</p>
@@ -727,6 +758,33 @@ function renderReading() {
   }).join("");
 
   synthesisText.textContent = buildSynthesis(spread, drawn.map(localizedCard));
+}
+
+function drawWithOracleAnimation() {
+  currentDrawn = [];
+  drawButton.disabled = true;
+  setRandomQuote(tableLoaderQuote);
+  tableOracleLoader.hidden = false;
+  spreadStage.classList.add("is-loading");
+  cardsGrid.className = `spread-board spread-${selectedSpread().id}`;
+  cardsGrid.innerHTML = "";
+
+  window.setTimeout(() => {
+    renderReading();
+    tableOracleLoader.hidden = true;
+    spreadStage.classList.remove("is-loading");
+    drawButton.disabled = false;
+  }, 1850);
+}
+
+function resetReadingSurface() {
+  currentDrawn = [];
+  cardsGrid.className = "spread-board spread-empty";
+  cardsGrid.innerHTML = "";
+  readingTitle.textContent = localizedSpread(selectedSpread()).name;
+  readingMeta.textContent = text("noCards");
+  interpretationList.innerHTML = `<p>${text("drawToExplain")}</p>`;
+  synthesisText.textContent = text("defaultSynthesis");
 }
 
 function buildSynthesis(spread, drawn) {
@@ -779,6 +837,8 @@ function renderNotes() {
 }
 
 function init() {
+  setRandomQuote(preloaderQuote);
+  setRandomQuote(tableLoaderQuote);
   applyStaticLanguage();
   renderSpreadPicker();
 
@@ -787,19 +847,16 @@ function init() {
     if (!option) return;
 
     activeSpreadId = option.dataset.spreadId;
-    currentDrawn = [];
     renderSpreadPicker();
     renderSpreadInfo();
-    if (!cardsGrid.classList.contains("spread-empty")) renderReading();
+    resetReadingSurface();
   });
   drawButton.addEventListener("click", () => {
-    currentDrawn = [];
-    renderReading();
+    drawWithOracleAnimation();
   });
   document.querySelectorAll("input[name='deckMode']").forEach((input) => {
     input.addEventListener("change", () => {
-      currentDrawn = [];
-      if (cardsGrid.children.length) renderReading();
+      resetReadingSurface();
     });
   });
   document.querySelectorAll("input[name='tarotDeckMode']").forEach((input) => {
